@@ -423,13 +423,16 @@ final readonly class Wiki
     }
 
     /**
+     * The refusal leaves out the holder: the caller may not be allowed to know a secret page's identifier.
+     *
      * @throws WikiRefused when another page of the campaign holds one of the names
      */
     private function checkNames(Page $page): void
     {
         foreach ($this->store->pagesNamed($page->campaign, $page->nameKeys()) as $key => $holder) {
             if ($holder->id !== $page->id) {
-                throw WikiRefused::because(\sprintf('The page %s holds the name "%s" already.', $holder->id, $key));
+                // The same words whoever holds the name: a secret page is neither named nor told apart.
+                throw WikiRefused::because(\sprintf('The name "%s" is unavailable in the campaign.', $key));
             }
         }
     }

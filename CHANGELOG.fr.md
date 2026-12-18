@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=66301e1a551d1959f0c4e387a18c018569623e489adb891e22a53586db878e43 -->
+<!-- phil-dev source-sha256=4b48c05c6f316f7fdeeef99ba18f18f3b682984501ec738bb16026f26b18d8b1 -->
 <!-- phil-dev source-sha256=0 -->
 # Journal des modifications
 
@@ -7,6 +7,17 @@
 Tous les changements notables de `tilttek/campaign-wiki` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.2-alpha - 2026-12-18
+
+### Sécurité
+
+- La `WikiRefused` levée pour un nom qu'une autre page porte ne donne plus l'identifiant de cette page : l'appelant
+  apprenait l'identifiant d'une page secrète en essayant un de ses noms (audit T-80).
+- La `WikiRefused` levée pour un nom qu'une autre page porte, et la `WikiConflict` du stockage pour un nom pris
+  entre-temps, disent seulement que le nom est indisponible — `The name "…" is unavailable in the campaign.` —, et
+  non plus qu'une autre page de la campagne le porte, qui peut être secrète. Les noms restent uniques dans toute la
+  campagne, pages secrètes comprises (suite de l'audit T-80).
 
 ## 0.1.1-alpha - 2026-12-16
 

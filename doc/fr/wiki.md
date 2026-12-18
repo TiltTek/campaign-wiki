@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=35f9814f6caa90bf5ae854f17984ab11ec8482a3f1ac2e3db8298e7a4cf52189 -->
+<!-- phil-dev source-sha256=73611a6ff26bb81fbc13db86d9d9a05bada21cf258f20102be373a7be5262353 -->
 <!-- phil-dev source-sha256=0 -->
 # Le wiki
 
@@ -32,8 +32,10 @@ qui ne change rien — les mêmes noms, les mêmes blocs, le même secret — ne
 Les noms d'une page sont uniques dans sa campagne, pour que chaque mention mène à une seule page. Les noms sont
 comparés par une clé : le nom en forme de compatibilité Unicode (NFKC), sans casse, ses suites d'espaces réduites à une
 seule. « Duke  Orlo », « duke orlo » et « DUKE ORLO » sont le même nom ; « Café » tapé avec un accent composé ou
-combiné aussi. Un nom qu'une autre page porte lève `WikiRefused` ; un nom que la page portait déjà, passé d'un alias au
-titre, est permis.
+combiné aussi. Un nom qu'une autre page porte lève `WikiRefused`, dont le message dit seulement que le nom est
+indisponible — ni la page, qui peut être secrète, ni qu'une page le porte —, et la `WikiConflict` du stockage dit de
+même ; un nom que la page portait déjà, passé d'un alias au titre, est permis. Un nom reste unique dans toute la
+campagne, pages secrètes comprises : un lecteur qui ne voit pas la page apprend que le nom est pris, pas par quoi.
 
 `Wiki::resolve()` donne la page à laquelle un nom mène, comme `PageLink`, quand le lecteur la voit, et null dans le cas
 contraire — que aucune page ne porte le nom ou que le lecteur ne puisse pas connaître la page.
